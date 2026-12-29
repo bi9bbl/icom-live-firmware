@@ -1,0 +1,14 @@
+<div class="recovery">
+<h3>生成前必须完成备份并能独立恢复</h3>
+<p>只有设置导出、原厂 DAT 或 SD 卡副本都不够。网页无法验证你的备份和恢复能力，请据实确认。缺少任一条件，请停止操作。</p>
+<label class="agree"><input id="fullBackup" type="checkbox" autocomplete="off"><span>我已完成并校验本机全片备份，涵盖引导区、A/B 两槽、共享资源（含全字库）、配置及校准数据。备份已保存在目标卡以外。</span></label>
+<label class="agree"><input id="recovery" type="checkbox" autocomplete="off"><span>即使电台完全无法启动，我也有可用的独立硬件恢复手段，能将这台电台的备份写回并校验。</span></label>
+<details>
+<summary>备份参考与适用范围</summary>
+<p><a href="https://github.com/Curium-3391/ic705-backup-firmware" target="_blank" rel="noopener noreferrer">Curium-3391 的 ic705-backup-firmware</a> 仅作备份方案参考。
+请先阅读 <a href="https://github.com/Curium-3391/ic705-backup-firmware/pull/10" target="_blank" rel="noopener noreferrer">E141 适配 PR #10</a> 和
+<a href="https://github.com/bi9bbl/ic705-backup-firmware/blob/f294c7a5017e7bbc3d89c12c791a7f1c80eb3b00/docs_technical/E141_QUALIFICATION.md" target="_blank" rel="noopener noreferrer">验证范围</a>。</p>
+<p>该 E141 方案为实验版本。安装备份固件会改变内部闪存，IC704 记录的是安装后的状态，不能据此证明两槽均为原厂固件。它不提供故障恢复能力。请勿为完成本页确认而刷入备份固件。</p>
+<p>备份含本机私有数据，请勿上传或分享。本工具无需选择备份文件。</p>
+</details>
+</div>

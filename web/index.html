@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-@STYLE_SHA@'; script-src 'sha256-@SCRIPT_SHA@'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>IC-705 LIVE · SD 启动卡制作</title>
+<style>@STYLE@</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<strong><svg aria-hidden="true" width="35" height="26" viewBox="0 0 35 26"><path d="M2 10v6m6-11v16M14 2v22m6-16v10m6-13v16m6-11v6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>IC-705 LIVE</strong>
+<nav><a href="#install">安装指引</a><a href="#risks">风险说明</a><a href="#reader">文件复核</a><a href="./lookup.html">九键查词</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><small>@REVISION@　·　非官方测试版</small>
+<h1>制作 SD 启动卡</h1><p>选择原厂 DAT，在浏览器本地生成启动包。文件不会上传，网页不会直接写卡。</p></div>
+<a id="offline" href="./index.html" download="index.html" hidden>保存离线制卡页 ↓</a></div>
+<div class="scope"><b>国际版 IC-705 的 A、B 两槽必须都是原厂固件，当前运行 E1.41。</b> 任一槽位来源不明、没有可用的本机全片备份或无法独立恢复，禁止生成新卡包和升级包。</div>
+<div class="route"><div><b>还在使用原厂引导？</b><p>请先单独安装 Open705 引导，保留原厂主程序。已有标准引导请跳过，直接在下方制卡。</p></div><a id="firstInstall" href="./install.html">首次安装引导 →</a></div>
+<noscript>请启用 JavaScript 后用新版 Chrome 或 Edge 打开。</noscript>
+<div class="layout">
+<div class="panel">
+<section>
+<h2><i>1</i>核对设备与原厂文件</h2>
+<label for="device">电台当前状态</label>
+<select id="device" autocomplete="off" aria-describedby="target">
+<option value="">请选择引导和系统版本</option>
+<option value="open">标准 Open705 引导（a5ad4fc）＋ 原厂 E1.41</option>
+<option value="factory">原厂引导 ＋ 原厂 E1.41</option>
+<option value="ab">中文 A/B 引导或其他改版</option>
+<option value="old">E1.40 或其他版本</option>
+<option value="other">日版、其他机型或不确定</option>
+</select>
+<p id="target" class="note" role="status"></p>
+<label class="agree"><input id="slots" type="checkbox" autocomplete="off"><span>我已确认 A、B 两个槽位都是原厂固件，当前启动版本为 E1.41。只看到当前版本号不能确认另一个槽位。</span></label>
+<p class="note">本页仅生成 SD 卡 ZIP，不能安装引导或检查电台内部槽位。</p>
+<p class="note"><a href="https://www.icomjapan.com/support/firmware_driver/4801/" target="_blank" rel="noopener noreferrer">Icom 官方下载条款 ↗</a> 禁止修改、翻译和再分发下载文件。请仅在另有合法授权时，选择从原厂 ZIP 解压出的 DAT。</p>
+<label class="pick" for="source">
+<svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6l2 2h8v12H4zM4 10h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+选择 705E141.dat<input id="source" type="file" accept=".dat"></label>
+<p class="note" id="check" role="status"></p>
+<details><summary>原厂文件 SHA-256</summary><code id="sha"></code></details>
+</section>
+<section>
+<h2><i>2</i>选择制卡方式</h2>
+<select id="operation" aria-label="制卡方式" autocomplete="off">
+<option value="full">升级已有卡 · 6 个运行文件</option>
+<option value="fresh">首次制卡 · 136 个文件</option>
+</select>
+<p id="migration" class="note">已有卡须能正常启动和保存。升级包不含配置，合并时保留全部 S705*.CFG 和录音。空白卡请选择“首次制卡”。</p>
+<p id="freshInfo" class="alert" hidden>只用于空白 FAT32 卡。新卡从默认设置和空频道开始，不复制机内设置。解压到旧卡会覆盖已有配置。</p>
+</section>
+<section id="risks">
+<h2><i>3</i>风险与免责声明</h2>
+<div id="risk">
+<p>@REVISION@ 已有实机验收记录，仍仅供接收测试，禁止发射。项目与 Icom 无隶属关系，不提供保修或恢复保证。</p>
+<ul>
+<li><b>设备不匹配。</b>网页只能校验 DAT，无法识别电台地区或引导。版本选错、混用文件可能导致无法启动。</li>
+<li><b>存储损坏。</b>仅用健康的 FAT32 卡，不支持 exFAT。大容量卡仍可能报错。读写中断电、拔卡可能损坏文件系统，丢失设置、信道或录音。</li>
+<li><b>数据回退。</b>配置损坏时可能回退到上次有效记录，最近的编辑可能丢失。降级后部分中文名称可能无法显示。</li>
+<li><b>设备故障。</b>可能出现卡死、重启或意外写入内部存储。无法保证自动回退，严重时可能需要维修。</li>
+<li><b>使用权限。</b>本地处理和勾选确认均不授予修改或分发权。请勿转发原厂文件、生成包或制好的卡。</li>
+</ul>
+</div>
+@RECOVERY@
+<label class="agree"><input id="backup" type="checkbox" autocomplete="off"><span>我已核对设备，备份电台设置和整卡数据，并确认可以冷启动进入原厂系统。</span></label>
+<label class="agree"><input id="permission" type="checkbox" autocomplete="off"><span>我已取得处理和修改该固件所需的许可，仅供本人使用。</span></label>
+<label class="agree"><input id="consent" type="checkbox" autocomplete="off"><span>我已阅读并接受以上风险与免责声明。</span></label>
+<label class="agree" id="freshAgree" hidden><input id="freshConsent" type="checkbox" autocomplete="off"><span>我确认目标卡没有要保留的数据。新卡首次保存会绑定电台，误用新卡包可能清空原设置。</span></label>
+<div id="freshPanel" hidden>
+<h3>空白卡预检</h3>
+<p class="note">请先完成上方确认，再选卡根目录或卡内的 IC-705 文件夹。只检查路径和大小，不能证明卡为空或锁定解压目标。</p>
+<label class="folder">选择目标文件夹<input id="cardTarget" type="file" webkitdirectory multiple></label>
+<p id="precheck" class="note" role="status"></p>
+<label class="agree" id="blankWrap" hidden><input id="blank" type="checkbox" autocomplete="off"><span>文件列表为空，我已核对盘符并确认是空白卡。勾选后重新选择同一文件夹。</span></label>
+</div>
+<button id="generate" type="button" disabled aria-describedby="missing">生成并下载 ZIP</button>
+<p id="missing" class="note" role="status"></p>
+<p id="result" class="note" role="status"></p>
+<code id="hash"></code>
+</section>
+</div>
+<aside>
+<section id="install">
+<h2>安装指引</h2>
+<ol>
+<li><b>准备电台和卡</b><p>写入前先确认两槽均为原厂固件。备份后确认能冷启动进入原厂系统。准备电量充足的电池和 FAT32 卡。升级仅适用于 SD4、SD5 或 SD6.0-rc1。</p></li>
+<li id="upgradeStep"><b>合并升级文件</b><p>解压 ZIP，把 IC-705 文件夹合并到卡根目录，仅覆盖 6 个同名文件。保留 SYSTEM 目录及其他内容，不要只换 APP.BIN。</p></li>
+<li id="freshStep" hidden><b>解压到空白卡</b><p>核对盘符，将 ZIP 内全部 136 个文件解压到卡根目录。不要多套一层文件夹，也不要复制 DAT。</p></li>
+<li><b>复核文件</b><p>确认卡根目录下有 IC-705，里面有 BOOT.BIN、APP.BIN 和 SYSTEM。安全弹出后重新插入电脑，用下方工具复核，通过后再安全弹出。</p></li>
+<li><b>从 SD 卡启动</b><p>断开 USB 和外接电源，完全关机后插卡。短按 POWER 立即松开。无需进入 Firmware Update。</p></li>
+<li><b>确认进入 LIVE</b><p>开机动画右下角应出现 LIVE 1.41，进入主界面后标识消失。等 SD 图标稳定再操作。正常关机后再次冷启动，核对设置与信道。</p></li>
+</ol>
+</section>
+<section id="reader">
+<h2>写卡后复核</h2>
+<p class="note">选择卡根目录下的 IC-705 文件夹。校验 6 个运行文件，配置只检查文件名或大小。无法检测卡的写入能力或修复文件系统。</p>
+<select id="verifyMode" aria-label="复核方式">
+<option value="legacy">升级或已使用的卡</option>
+<option value="fresh">首次制卡，尚未开机</option>
+<option value="auto">自动识别文件布局</option>
+</select>
+<label class="agree" id="usedWrap"><input id="used" type="checkbox">已用 LIVE 正常关机，检查设置索引和数据文件是否存在</label>
+<label class="folder">选择 IC-705 文件夹<input id="bootdir" type="file" webkitdirectory multiple></label>
+<p id="readback" role="status" class="note"></p>
+</section>
+<section class="trouble">
+<h2>异常处理与返回原厂</h2>
+<p>遇到 SD 卡错误、DIFF、缺字、保存失败或信道异常，即使提示消失也请停止编辑。能正常关机时，关机后保留原卡，勿热插拔或直接修表。</p>
+<p>完全关机后取卡再开机，或冷启动时按住 POWER 超过 0.5 秒，可尝试进入原厂系统。此操作依赖引导正常，仅切换本次启动，不卸载引导。原厂系统仍会保存自身设置。</p>
+</section>
+</aside>
+</div>
+@CREDITS@
+</main>
+<script type="application/json" id="data">@PAYLOAD@</script>
+@OPERATIONS@<script>@SCRIPT@</script>
+</body></html>

@@ -1,0 +1,3 @@
+#define KEY_BASE 545145198u
+#define KEY_RANGE 7880u
+#define KEY_BITMAP 545188800u

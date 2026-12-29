@@ -1,0 +1,58 @@
+{
+  "mode": "patch",
+  "version": "705E141 \u00b7 20261204v17 \u00b7 SD6.0-rc2",
+  "source": "707d40103806f15d757767c0859315200a58322b6f0e32a3e7c87d8467db74c6",
+  "length": 12279020,
+  "upstream": "a5ad4fc1a3c16fa8b28e3c82ca0fff778feecaa6",
+  "plain": "c6dcce4721b373bce1554abdc6a00d74726b4214f7d20e2e146577504b2692a9",
+  "releases": {
+    "full": {
+      "file": "IC705-E141-SD6.0-rc2-full.zip",
+      "size": 11717020,
+      "sha": "d2fed9b8712ba421d6586b14c0b0a6e24752828ba71034dc2c2ef19c6c6c75c5",
+      "entries": [
+        {
+          "path": "IC-705/BOOT.BIN",
+          "size": 82712,
+          "sha": "89056b3f553daffba74f24cd71afadbc3ad862df086f1dcc145513c30d382b7d"
+        },
+        {
+          "path": "IC-705/SYSTEM/LIVE.MAN",
+          "size": 256,
+          "sha": "918186be21bf6de712b59e19c75ef6f43bd8f9bcb4ce253264114ee478bd74a9"
+        },
+        {
+          "path": "IC-705/SYSTEM/RES.BIN",
+          "size": 351464,
+          "sha": "3d7d5d37ff14296b47b5221696ee977e8d8a1d18781d4c8ad18f79c6a0bba21f"
+        },
+        {
+          "path": "IC-705/SYSTEM/SYSTEM.BIN",
+          "size": 3648512,
+          "sha": "0d23b255fd44ceb2abe2f683c7ec42d70124b90429893d0fc9e8fbbe16301c84"
+        },
+        {
+          "path": "IC-705/SYSTEM/HAN.BIN",
+          "size": 7617536,
+          "sha": "cc9b6554257523bc85eff7eabf09fee548a12539de3828dbd764fbe381853be6"
+        },
+        {
+          "path": "IC-705/APP.BIN",
+          "size": 15828,
+          "sha": "84307193ce0d59a438c182323bd99ed0a3436eb64112d1be10d54a9f7d5a34b0"
+        }
+      ]
+    },
+    "fresh": {
+      "file": "IC705-E141-SD6.0-rc2-fresh.zip",
+      "size": 12326864,
+      "sha": "ad9dde5cc586a5614aa2c98176a18b6a1e85deebcd7e24008d3688e2a0024aa7",
+      "count": 136
+    }
+  },
+  "operations": {
+    "size": 2073161,
+    "sha": "b63216128be723ed3c52ca2f9895edb3e7cf34c7bbbfbe96a6d1165068792f0c",
+    "live": 183
+  }
+}
